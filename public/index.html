@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SelfIntro - Video Recording Portal</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0c0c10;--s1:#14141a;--s2:#1b1b23;--bd:#242430;--accent:#f97316;--accent2:#fb923c;--green:#22c55e;--yellow:#eab308;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;--cyan:#06b6d4;--t1:#e8e8f0;--t2:#8888a0;--t3:#555568;--r:10px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--t1);font-size:13px;line-height:1.5}
+    .container{max-width:1280px;margin:0 auto;padding:16px}
+    .header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:16px;flex-wrap:wrap;gap:10px}
+    .logo{font-size:18px;font-weight:700;color:var(--accent)}.logo span{color:var(--t1)}
+    .hdr-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .badge{padding:4px 12px;border-radius:14px;font-size:11px;font-weight:600;background:rgba(249,115,22,0.12);color:var(--accent)}
+    .btn-s{padding:5px 14px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;border:none;transition:all .2s}
+    .btn-v{background:transparent;color:var(--t2);border:1px solid var(--bd)}.btn-v:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}.btn-v.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .btn-o{background:transparent;color:var(--t2);border:1px solid var(--bd)}.btn-o:hover{color:var(--red);border-color:var(--red);transform:translateY(-1px)}
+    /* Auth */
+    .auth-w{display:flex;align-items:stretch;min-height:100vh;background:var(--bg)}
+    .auth-card{width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;position:relative;animation:cardIn .8s ease;box-shadow:none}
+    .auth-card::before{display:none}
+    @keyframes borderGlow{0%{opacity:.5;filter:blur(2px)}100%{opacity:1;filter:blur(0)}}
+    @keyframes cardIn{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+    .auth-left{background:linear-gradient(135deg,#1a0a00 0%,var(--accent) 50%,#f59e0b 100%);padding:60px 50px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+    .auth-left::before{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49.5%,rgba(12,12,16,0.97) 50%)}
+    .auth-left-content{position:relative;z-index:1}
+    .auth-left h2{font-size:42px;font-weight:700;color:#fff;line-height:1.15;margin-bottom:14px}
+    .auth-left p{font-size:14px;color:rgba(255,255,255,0.7);line-height:1.7}
+    .auth-left .sparkles{position:absolute;top:30px;right:30px;z-index:1;opacity:.6}
+    .auth-right{background:rgba(12,12,16,0.97);padding:60px 50px;display:flex;flex-direction:column;justify-content:center}
+    .auth-right h3{font-size:28px;font-weight:600;color:var(--t1);margin-bottom:6px;text-align:center}
+    .auth-right .a-sub{color:var(--t3);font-size:13px;margin-bottom:28px;text-align:center}
+    .auth-input{width:100%;padding:11px 14px 11px 40px;background:rgba(255,255,255,0.04);border:1px solid var(--bd);border-radius:8px;color:var(--t1);font-size:13px;font-family:inherit;outline:none;transition:all .25s}
+    .auth-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(249,115,22,0.1);animation:inputPop .3s ease}
+    .auth-input::placeholder{color:var(--t3)}
+    @keyframes inputPop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+    .auth-fg{position:relative;margin-bottom:16px}
+    .auth-fg svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none;transition:color .2s}
+    .auth-fg:focus-within svg{color:var(--accent)}
+    .auth-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--accent),#f59e0b);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;box-shadow:0 4px 15px rgba(249,115,22,0.3)}
+    .auth-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(249,115,22,0.4)}
+    .auth-btn:active{animation:btnShake .4s ease}
+    .auth-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;animation:none}
+    @keyframes btnShake{0%{transform:translateX(0)}15%{transform:translateX(-4px)}30%{transform:translateX(4px)}45%{transform:translateX(-3px)}60%{transform:translateX(3px)}75%{transform:translateX(-1px)}100%{transform:translateX(0)}}
+    .auth-footer2{text-align:center;margin-top:16px;font-size:10px;color:var(--t3)}
+    .otp-input{text-align:center;font-size:26px;letter-spacing:12px;font-weight:700;padding:14px}
+    .otp-input:focus{animation:inputPop .3s ease}
+    @media(max-width:640px){.auth-card{grid-template-columns:1fr}.auth-left{display:none}.auth-right{padding:40px 24px}}
+    .tabs{display:flex;margin-bottom:18px;border-radius:8px;overflow:hidden;border:1px solid var(--bd)}
+    .tab{flex:1;padding:9px;background:var(--s2);color:var(--t2);border:none;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+    .tab.on{background:var(--accent);color:#fff}.tab:hover:not(.on){background:var(--s1);color:var(--t1)}
+    .fg{margin-bottom:14px}.fg label{display:block;font-size:10px;font-weight:600;color:var(--t3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+    .fg input,.fg select{width:100%;padding:9px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:13px;font-family:inherit;outline:none}
+    .fg input:focus,.fg select:focus{border-color:var(--accent)}.fg select option{background:var(--s1)}
+    .pw{position:relative}.pw input{padding-right:36px}
+    /* Autocomplete */
+    .ac-wrap{position:relative}
+    .ac-list{position:absolute;top:100%;left:0;right:0;background:var(--s1);border:1px solid var(--bd);border-radius:0 0 7px 7px;max-height:180px;overflow-y:auto;display:none;z-index:10}
+    .ac-list.on{display:block}
+    .ac-item{padding:8px 12px;font-size:12px;cursor:pointer;transition:background .1s;display:flex;justify-content:space-between;align-items:center}
+    .ac-item:hover{background:var(--s2)}
+    .ac-item span{color:var(--t3);font-size:10px}
+    .pw-t{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--t3);padding:2px;display:flex}
+    .btn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+    .btn:hover{background:var(--accent2)}.btn:disabled{opacity:.4;cursor:not-allowed}
+    .alert{padding:9px 12px;border-radius:7px;font-size:12px;margin-bottom:14px;display:none}
+    .alert-error{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+    .alert-success{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2)}
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+    .stat{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:12px;text-align:center;transition:all .25s;opacity:0;animation:fadeSlideUp .5s ease forwards}
+    .stat:nth-child(1){animation-delay:.1s}.stat:nth-child(2){animation-delay:.2s}.stat:nth-child(3){animation-delay:.3s}
+    .stat:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+    .stat-v{font-size:26px;font-weight:700;color:var(--accent);transition:transform .2s}.stat:hover .stat-v{transform:scale(1.1)}
+    .stat-l{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.5px}
+    .prog{margin-bottom:14px;opacity:0;animation:fadeSlideUp .5s ease .4s forwards}
+    .prog-bg{height:4px;background:var(--s2);border-radius:2px;overflow:hidden}
+    .prog-f{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:2px;transition:width .8s ease}
+    .prog-t{font-size:11px;color:var(--t2);margin-top:3px;text-align:right}
+    .sec-t{font-size:14px;font-weight:600;margin-bottom:10px;color:var(--t2)}
+    /* Animations */
+    @keyframes fadeSlideUp{0%{opacity:0;transform:translateY(15px)}100%{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+    @keyframes popIn{0%{opacity:0;transform:scale(0.8)}50%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+    @keyframes aispin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+    @keyframes slideRight{0%{opacity:0;transform:translateX(-20px)}100%{opacity:1;transform:translateX(0)}}
+    /* Header animation */
+    .header{animation:fadeSlideUp .4s ease}
+    /* Student Grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .sc{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:20px 16px;cursor:pointer;transition:all .25s ease;display:flex;align-items:center;gap:8px;opacity:0;animation:fadeSlideUp .4s ease forwards}
+    .sc:hover{background:var(--s2);border-color:var(--accent);transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,0.3)}
+    .sc:active{transform:translateY(-1px) scale(0.98)}
+    .sc.done{border-color:rgba(34,197,94,.2)}.sc.done:hover{border-color:var(--green);box-shadow:0 10px 25px rgba(34,197,94,0.1)}
+    .sc-roll{font-size:14px;font-weight:600;flex:1}
+    .sc-ai{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .sc-score{font-size:11px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(34,197,94,.1);color:var(--green);animation:popIn .3s ease}
+    .sc-level{font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;animation:popIn .3s ease .1s both}
+    .sc-level.adv{background:rgba(34,197,94,.1);color:var(--green)}.sc-level.mid{background:rgba(234,179,8,.1);color:var(--yellow)}
+    .sc-level.beg{background:rgba(239,68,68,.1);color:var(--red)}.sc-level.exp{background:rgba(168,85,247,.1);color:var(--purple)}
+    .sc-ai-loading{font-size:9px;color:var(--t3);font-style:italic;animation:pulse 1.5s ease infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .sc-ai-btn{background:none;border:none;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;padding:2px;animation:sparkleFloat 2s ease infinite}
+    .sc-ai-btn:hover{transform:scale(1.3);filter:brightness(1.4) drop-shadow(0 0 6px rgba(249,115,22,0.5))}
+    .sc-ai-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;animation:none}
+    @keyframes sparkleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+    .chk{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+    .chk.yes{background:var(--green);color:#fff;animation:popIn .4s ease}
+    .chk.no{background:var(--s2);border:2px solid var(--bd)}
+    .chk svg{width:10px;height:10px}
+    /* Video Gallery */
+    .vgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+    .vc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;transition:all .3s ease;opacity:0;animation:fadeSlideUp .5s ease forwards}
+    .vc:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+    .vc video{width:100%;aspect-ratio:16/9;background:#000;display:block;cursor:pointer;transition:transform .3s}
+    .vc:hover video{transform:scale(1.02)}
+    .vc-i{padding:10px 12px}
+    .vc-r{font-size:13px;font-weight:600;color:var(--accent)}.vc-n{font-size:11px;color:var(--t2);margin-top:1px}
+    .vc-ai{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+    .vc-acts{display:flex;gap:5px;flex-wrap:wrap}
+    .va{flex:1;min-width:60px;padding:6px;border-radius:5px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit;border:none;transition:all .2s;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:3px}
+    .va:active{transform:scale(0.93)}
+    .va-p{background:rgba(59,130,246,.1);color:var(--blue)}.va-p:hover{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(59,130,246,0.3)}
+    .va-d{background:rgba(34,197,94,.1);color:var(--green)}.va-d:hover{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(34,197,94,0.3)}
+    .va-x{background:rgba(239,68,68,.1);color:var(--red)}.va-x:hover{background:var(--red);color:#fff;box-shadow:0 4px 12px rgba(239,68,68,0.3)}
+    .va-r{background:rgba(168,85,247,.1);color:var(--purple)}.va-r:hover{background:var(--purple);color:#fff;box-shadow:0 4px 12px rgba(168,85,247,0.3)}
+    .btn-bk{background:var(--s2);color:var(--t2);border:1px solid var(--bd);padding:6px 14px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;transition:all .2s}
+    .btn-bk:hover{border-color:var(--t3);color:var(--t1);transform:translateX(-2px)}
+    /* Modals */
+    .m-bg{position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+    .m-bg.on{display:flex}
+    .m-bg.on .m-box{animation:modalPop .3s ease}
+    @keyframes modalPop{0%{opacity:0;transform:scale(0.9) translateY(10px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+    .m-box{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:20px;width:100%;position:relative}
+    .m-x{position:absolute;top:10px;right:10px;background:var(--s2);border:1px solid var(--bd);color:var(--t2);width:26px;height:26px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+    .m-x:hover{color:var(--red);border-color:var(--red);transform:rotate(90deg)}
+    .m-title{font-size:16px;font-weight:600;margin-bottom:2px}
+    .m-roll{color:var(--accent);font-weight:600;font-size:12px;margin-bottom:14px}
+    .vid-b{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin-bottom:14px;position:relative}
+    .vid-b video{width:100%;height:100%;object-fit:cover}
+    .timer-o{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.7);color:#fff;padding:3px 10px;border-radius:14px;font-size:14px;font-weight:700;display:none}.timer-o.on{display:block}.timer-o.warn{color:var(--red)}
+    .rec-d{position:absolute;top:8px;left:8px;width:10px;height:10px;background:var(--red);border-radius:50%;display:none;animation:blink 1s infinite}.rec-d.on{display:block}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .vbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+    .vb{padding:9px 22px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:none;transition:all .15s}
+    .vb:disabled{opacity:.3;cursor:not-allowed}
+    .vb-s{background:var(--accent);color:#fff}.vb-sub{background:var(--green);color:#fff}.vb-c{background:transparent;color:var(--t2);border:1px solid var(--bd)}
+    .status{text-align:center;font-size:12px;color:var(--t2);margin-top:8px;min-height:16px}.status.up{color:var(--accent)}.status.ok{color:var(--green)}.status.err{color:var(--red)}
+    /* Report Modal */
+    .rpt-modal{max-width:740px;max-height:90vh;overflow-y:auto}
+    .rpt-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+    .rpt-stu{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .rpt-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--purple));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+    .rpt-name{font-size:14px;font-weight:600}.rpt-meta{font-size:10px;color:var(--t2)}
+    .rpt-overall{margin-left:auto;text-align:center}
+    .rpt-big{font-size:22px;font-weight:700}.rpt-lbl{font-size:8px;color:var(--t3);text-transform:uppercase}
+    .rpt-lvl{display:flex;align-items:center;gap:10px;margin-bottom:14px;background:var(--s2);border-radius:7px;padding:8px 12px}
+    .rpt-lvl-tag{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:600}
+    .rpt-bar{flex:1;height:4px;background:var(--bg);border-radius:2px;overflow:hidden}
+    .rpt-bar-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green))}
+    .rpt-pct{font-size:12px;font-weight:600;width:32px;text-align:right}
+    .rpt-sec{margin-bottom:12px;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+    .rpt-sec-h{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--s2);font-size:11px;font-weight:500;color:var(--t2)}
+    .rpt-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+    .rpt-sec-sc{margin-left:auto;font-size:13px;font-weight:600}
+    .rpt-sec-bd{padding:10px}
+    .sr{display:flex;align-items:center;gap:6px;margin-bottom:5px}.sr:last-of-type{margin-bottom:0}
+    .sr-l{width:90px;font-size:10px;color:var(--t3);flex-shrink:0}
+    .sr-bg{flex:1;height:3px;background:var(--s2);border-radius:2px;overflow:hidden}.sr-f{height:100%;border-radius:2px}
+    .sr-v{width:24px;font-size:10px;font-weight:600;text-align:right}
+    .rpt-fb{font-size:11px;color:var(--t2);line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)}
+    .rpt-fb strong{color:var(--t1);font-weight:500}
+    .rpt-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+    .rt{padding:2px 6px;border-radius:3px;font-size:9px;font-weight:600}
+    .rt-b{background:rgba(239,68,68,.1);color:var(--red)}.rt-g{background:rgba(34,197,94,.1);color:var(--green)}
+    .rpt-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+    .rpt-col{background:var(--s2);border-radius:7px;padding:10px}
+    .rpt-col-h{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+    .rpt-col ul{list-style:none}.rpt-col li{font-size:10px;color:var(--t2);padding:2px 0 2px 12px;position:relative;line-height:1.4}
+    .rpt-col.str li::before{content:'✓';position:absolute;left:0;color:var(--green);font-size:9px}
+    .rpt-col.imp li::before{content:'›';position:absolute;left:1px;color:var(--yellow);font-size:11px;font-weight:700}
+    .rpt-bottom{background:var(--s2);border-radius:8px;padding:14px;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+    .rpt-bcat{text-align:center}.rpt-bcat-v{font-size:14px;font-weight:700}.rpt-bcat-l{font-size:8px;color:var(--t3);text-transform:uppercase}
+    .rpt-foot{text-align:center;font-size:9px;color:var(--t3);padding-top:8px;border-top:1px solid var(--bd)}
+    .rpt-loading{text-align:center;padding:40px;color:var(--t2)}
+    .rpt-dl-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;border:none;background:rgba(34,197,94,.1);color:var(--green);transition:all .15s}
+    .rpt-dl-btn:hover{background:var(--green);color:#fff}
+    /* Play modal */
+    .play-b{z-index:1001;background:rgba(0,0,0,1)}.play-box{max-width:760px}.play-box video{width:100%;border-radius:8px;max-height:65vh}
+    .play-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.play-t{font-size:14px;font-weight:600}.play-t span{color:var(--accent)}
+    .nv{text-align:center;padding:30px;color:var(--t2)}
+    /* Analytics tables */
+    .da-tbl{width:100%;border-collapse:collapse;font-size:12px}
+    .da-tbl th{text-align:left;padding:8px 10px;background:var(--s2);color:var(--t2);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--bd)}
+    .da-tbl td{padding:8px 10px;border-bottom:1px solid var(--bd);color:var(--t1)}
+    .da-tbl tr:hover td{background:var(--s1)}
+    .da-card{background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px;text-align:center}
+    .da-card-v{font-size:22px;font-weight:700}.da-card-l{font-size:10px;color:var(--t2);margin-top:2px;text-transform:uppercase;letter-spacing:.4px}
+    .da-rank{background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:8px 12px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+    .da-rank-n{font-weight:600}.da-rank-s{font-weight:700}
+    .da-prog{height:3px;background:var(--s2);border-radius:2px;overflow:hidden;margin-top:4px}
+    .da-prog-f{height:100%;border-radius:2px}
+    .page{display:none}.page.active{display:block}
+    @media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}#da-overview,#da-avgs{grid-template-columns:repeat(3,1fr)!important}}
+    @media(max-width:768px){.header{flex-direction:column;text-align:center}.hdr-info{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.vgal{grid-template-columns:1fr}.rpt-cols{grid-template-columns:1fr}.m-box{padding:14px}#da-overview,#da-avgs{grid-template-columns:repeat(2,1fr)!important}}
+    @media(max-width:480px){.container{padding:10px}.grid{grid-template-columns:repeat(1,1fr)}.sc-ai{display:none}#da-overview,#da-avgs{grid-template-columns:1fr!important}}
+  </style>
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="page-auth" class="page active"><div class="auth-w">
+  <div class="auth-card">
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <svg class="sparkles" width="40" height="40" viewBox="0 0 48 48"><defs><linearGradient id="slg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="100%" stop-color="rgba(255,255,255,0.3)"/></linearGradient></defs><path d="M20 4l4 12 12 4-12 4-4 12-4-12-12-4 12-4 4-12z" fill="url(#slg)"/><path d="M38 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z" fill="#fff" opacity=".4"/></svg>
+      <div class="auth-left-content">
+        <h2>Welcome<br/>Back!</h2>
+        <p>Record & analyze student self-introduction videos with AI-powered insights</p>
+      </div>
+    </div>
+    <!-- Right Panel -->
+    <div class="auth-right">
+      <h3><span style="color:var(--accent)">Self</span>Intro</h3>
+      <p class="a-sub">Mentor Login</p>
+      <div id="la" class="alert"></div>
+      <!-- Step 1: Email -->
+      <div id="otp-step1">
+        <div class="auth-fg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+          <input class="auth-input" id="l-email" type="email" placeholder="University email" autocomplete="email"/>
+        </div>
+        <button class="auth-btn" id="btn-send-otp">Send OTP →</button>
+        <div class="auth-footer2">Only registered mentor emails can access</div>
+      </div>
+      <!-- Step 2: OTP -->
+      <div id="otp-step2" style="display:none">
+        <div style="font-size:11px;color:var(--green);margin-bottom:14px;padding:10px 12px;background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.12);border-radius:8px;line-height:1.5" id="otp-msg"></div>
+        <div class="auth-fg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <input class="auth-input otp-input" id="l-otp" type="text" placeholder="• • • • • •" maxlength="6"/>
+        </div>
+        <button class="auth-btn" id="btn-verify-otp">Verify & Login</button>
+        <div style="display:flex;justify-content:space-between;margin-top:12px">
+          <button style="background:none;border:none;color:var(--t3);font-size:11px;cursor:pointer;font-family:inherit" onclick="otpBack()">← Change email</button>
+          <button style="background:none;border:none;color:var(--accent);font-size:11px;cursor:pointer;font-family:inherit" id="btn-resend" onclick="sendOTP()">Resend OTP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page"><div class="container">
+  <div class="header"><div class="logo">Self<span>Intro</span></div><div style="font-size:13px;color:var(--t2);font-weight:500" id="d-tech"></div><div class="hdr-info">
+    <span class="badge" id="d-name"></span>
+    <button class="btn-s btn-v" id="btn-da" onclick="togDA()">Analytics</button>
+    <button class="btn-s btn-v" id="btn-vids" onclick="togV()">Videos</button>
+    <button class="btn-s btn-o" onclick="logout()">Sign Out</button>
+  </div></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-v" id="s-t">0</div><div class="stat-l">Total</div></div>
+    <div class="stat"><div class="stat-v" id="s-d" style="color:var(--green)">0</div><div class="stat-l">Submitted</div></div>
+    <div class="stat"><div class="stat-v" id="s-p" style="color:var(--t3)">0</div><div class="stat-l">Pending</div></div>
+  </div>
+  <div class="prog"><div class="prog-bg"><div class="prog-f" id="pf" style="width:0%"></div></div><div class="prog-t" id="pt">0%</div></div>
+  <div id="dc">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div class="sec-t" style="margin:0">Student Roll Numbers</div>
+      <div style="position:relative"><input id="stu-search" type="text" placeholder="Search roll number..." oninput="searchStu()" style="padding:8px 12px 8px 32px;background:var(--s1);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:12px;font-family:inherit;outline:none;width:220px;transition:border .15s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--bd)'"/><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--t3)" stroke-width="2" style="position:absolute;left:10px;top:50%;transform:translateY(-50%)"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+    </div>
+    <div class="grid" id="sg"></div>
+  </div>
+  <div id="vc" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+      <div class="sec-t" style="margin:0">Submitted Videos</div><button class="btn-bk" onclick="togV()">← Back</button>
+    </div>
+    <div id="nv" class="nv" style="display:none">No videos yet.</div>
+    <div class="vgal" id="vg"></div>
+  </div>
+  <!-- ANALYTICS -->
+  <div id="dac" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px">
+      <div class="sec-t" style="margin:0" id="da-title">Analytics</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn-bk" id="btn-resync" onclick="resyncScores()" style="color:var(--accent);border-color:var(--accent)">Sync Scores</button>
+        <button class="btn-bk" onclick="togDA()">← Back</button>
+      </div>
+    </div>
+    <div id="da-loading" class="nv">Loading analytics...</div>
+    <div id="da-body" style="display:none">
+      <!-- Overview cards -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px" id="da-overview"></div>
+      <!-- Avg scores -->
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px" id="da-avgs"></div>
+      <!-- Level distribution -->
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap" id="da-levels"></div>
+      <!-- By Technology -->
+      <div id="da-tech-section"><div class="sec-t" style="margin-bottom:8px">By Technology</div>
+      <div style="overflow-x:auto;margin-bottom:16px"><table id="da-tech" style="width:100%;border-collapse:collapse;font-size:12px"></table></div></div>
+      <!-- By Mentor -->
+      <div class="sec-t" style="margin-bottom:8px">By Mentor</div>
+      <div style="overflow-x:auto;margin-bottom:16px"><table id="da-mentor" style="width:100%;border-collapse:collapse;font-size:12px"></table></div>
+      <!-- Top & Bottom -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div><div class="sec-t" style="margin-bottom:8px;color:var(--green)">Top Performers</div><div id="da-top"></div></div>
+        <div><div class="sec-t" style="margin-bottom:8px;color:var(--red)">Needs Improvement</div><div id="da-bottom"></div></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="page-admin" class="page"><div class="container">
+  <div class="header"><div class="logo">Self<span>Intro</span></div><div style="font-size:13px;color:var(--accent);font-weight:600">ADMIN PANEL</div><div class="hdr-info">
+    <span class="badge" style="background:rgba(239,68,68,.12);color:var(--red)">Admin</span>
+    <button class="btn-s btn-v" id="admin-tab-dash" onclick="admTab('dash')" style="background:var(--accent);color:#fff;border-color:var(--accent)">Dashboard</button>
+    <button class="btn-s btn-v" id="admin-tab-stu" onclick="admTab('students')">Students</button>
+    <button class="btn-s btn-o" onclick="logout()">Sign Out</button>
+  </div></div>
+
+  <!-- Admin Dashboard Tab -->
+  <div id="adm-dash">
+    <div id="adm-loading" class="nv">Loading admin data...</div>
+    <div id="adm-body" style="display:none">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px" id="adm-overview"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px" id="adm-levels"></div>
+      <!-- Day-wise chart -->
+      <div class="sec-t">Day-wise Submissions</div>
+      <div style="background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:16px;margin-bottom:16px;overflow-x:auto" id="adm-daychart"></div>
+      <!-- By Technology -->
+      <div class="sec-t">By Technology</div>
+      <div style="overflow-x:auto;margin-bottom:16px"><table id="adm-tech" style="width:100%;border-collapse:collapse;font-size:12px"></table></div>
+      <!-- By Mentor -->
+      <div class="sec-t">By Mentor</div>
+      <div style="overflow-x:auto;margin-bottom:16px"><table id="adm-mentor" style="width:100%;border-collapse:collapse;font-size:12px"></table></div>
+      <!-- Top & Bottom -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+        <div><div class="sec-t" style="color:var(--green)">Top Performers</div><div id="adm-top"></div></div>
+        <div><div class="sec-t" style="color:var(--red)">Needs Improvement</div><div id="adm-bottom"></div></div>
+      </div>
+      <div style="text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="auth-btn" style="max-width:300px" onclick="exportCSV()">Export All Data as CSV</button>
+        <button class="auth-btn" style="max-width:300px;background:linear-gradient(135deg,var(--purple),var(--blue))" onclick="seedTestData()">Seed Test Data</button>
+        <button id="btn-run-all-global" class="auth-btn" style="max-width:300px;background:linear-gradient(135deg,#ef4444,var(--accent))" onclick="adminRunAllGlobal()">🚀 Run All AI on All Students</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Students Tab -->
+  <div id="adm-stu" style="display:none">
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+      <input id="adm-search" placeholder="Search roll number or name..." style="flex:1;min-width:200px;padding:9px 12px;background:var(--s1);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:12px;font-family:inherit;outline:none" oninput="admSearch()"/>
+      <select id="adm-tech-filter" onchange="admSearch()" style="padding:9px 12px;background:var(--s1);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:12px;font-family:inherit"><option value="">All Technologies</option></select>
+      <select id="adm-status-filter" onchange="admSearch()" style="padding:9px 12px;background:var(--s1);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:12px;font-family:inherit"><option value="">All Status</option><option value="submitted">Submitted</option><option value="pending">Pending</option></select>
+      <button id="btn-bulk-ai" class="btn-s btn-v" style="padding:9px 14px;color:var(--purple);border-color:var(--purple)" onclick="adminBulkRunAllAI()">Bulk Run All AI</button>
+    </div>
+    <div id="adm-stu-list" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px" id="adm-stu-table"></table></div>
+  </div>
+</div></div>
+
+<!-- PLAY MODAL -->
+<div class="m-bg play-b" id="pm"><div class="m-box play-box">
+  <div class="play-h"><div class="play-t"><span id="pr"></span><span id="pr-name" style="font-size:11px;color:var(--t2);margin-left:8px"></span></div><button class="m-x" onclick="cPlay()">&times;</button></div>
+  <video id="pv" controls></video>
+  <div id="pr-ai" style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap"></div>
+  <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap" id="pr-acts"></div>
+</div></div>
+
+<!-- REC MODAL -->
+<div class="m-bg" id="rm"><div class="m-box" style="max-width:600px">
+  <button class="m-x" id="rc" onclick="cRec()">&times;</button>
+  <div class="m-title">Record Self Introduction</div><div class="m-roll" id="rr"></div>
+  <div class="vid-b"><video id="rv" autoplay muted playsinline></video><div class="rec-d" id="rd"></div><div class="timer-o" id="tm">1:00</div></div>
+  <div class="vbtns">
+    <button class="vb vb-c" id="bc" onclick="cRec()">Cancel</button>
+    <button class="vb vb-s" id="bs">Start</button>
+    <button class="vb vb-sub" id="bu" disabled style="display:none">Submit</button>
+  </div>
+  <div class="status" id="rs"></div>
+</div></div>
+
+<!-- DELETE MODAL -->
+<div class="m-bg" id="dm"><div class="m-box" style="max-width:380px;text-align:center">
+  <div class="m-title" style="margin-bottom:6px">Delete Video?</div>
+  <p style="color:var(--t2);font-size:12px;margin-bottom:16px">Delete video for <strong id="dr" style="color:var(--accent)"></strong>?</p>
+  <div style="display:flex;gap:8px;justify-content:center"><button class="vb vb-c" onclick="cDel()">Cancel</button><button class="vb" style="background:var(--red);color:#fff" id="bdc" onclick="doDel()">Delete</button></div>
+</div></div>
+
+<!-- REPORT MODAL -->
+<div class="m-bg" id="rptm"><div class="m-box rpt-modal" id="rpt-content">
+  <div class="rpt-loading" id="rpt-load">Generating AI Report...</div>
+  <div id="rpt-body" style="display:none"></div>
+</div></div>
+
+<script>
+const cp=window.location.pathname.replace(/\/index\.html$/,'').replace(/\/+$/,'');
+const A=window.location.origin+cp;
+let tk=sessionStorage.getItem('at'),me=JSON.parse(sessionStorage.getItem('cm')||'null'),stu=[],am=[],ms=null,mr=null,ch=[],cr=null,ti=null,rs=null,tl=60,rm='video/webm',vo=false,dr=null;
+
+function sp(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active')}
+function al(id,m,t){const e=document.getElementById(id);e.className='alert alert-'+t;e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',6000)}
+function lvlCls(l){return l==='Advanced'?'adv':l==='Expert'?'exp':l==='Beginner'?'beg':'mid'}
+
+// INIT
+async function init(){
+  if(tk&&me){
+    if(me.is_admin){sp('admin');loadAdmin();return}
+    try{const r=await fetch(A+'/api/students',{headers:{'Authorization':'Bearer '+tk}});if(r.ok){const d=await r.json();if(d.total>0){sp('dashboard');loadD();return}}}catch(e){}
+    tk=null;me=null;sessionStorage.removeItem('at');sessionStorage.removeItem('cm')
+  }
+  sp('auth')
+}
+
+// OTP AUTH
+let otpEmail='';
+document.getElementById('btn-send-otp').addEventListener('click',()=>sendOTP());
+document.getElementById('l-email').addEventListener('keypress',e=>{if(e.key==='Enter')sendOTP()});
+document.getElementById('btn-verify-otp').addEventListener('click',()=>verifyOTP());
+document.getElementById('l-otp').addEventListener('keypress',e=>{if(e.key==='Enter')verifyOTP()});
+
+async function sendOTP(){
+  const email=document.getElementById('l-email').value.trim();
+  if(!email)return al('la','Enter your email','error');
+  document.getElementById('btn-send-otp').disabled=true;document.getElementById('btn-send-otp').textContent='Sending...';
+  try{
+    const r=await fetch(A+'/api/auth/send-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+    const d=await r.json();
+    if(r.ok){otpEmail=email;document.getElementById('otp-step1').style.display='none';document.getElementById('otp-step2').style.display='block';document.getElementById('otp-msg').textContent='OTP sent to '+email+(d.name?' — Welcome, '+d.name:'');document.getElementById('l-otp').value='';document.getElementById('l-otp').focus()}
+    else al('la',d.error,'error')
+  }catch(e){al('la','Connection error','error')}
+  document.getElementById('btn-send-otp').disabled=false;document.getElementById('btn-send-otp').textContent='Send OTP';
+}
+
+async function verifyOTP(){
+  const otp=document.getElementById('l-otp').value.trim();
+  if(!otp||otp.length<6)return al('la','Enter 6-digit OTP','error');
+  document.getElementById('btn-verify-otp').disabled=true;document.getElementById('btn-verify-otp').textContent='Verifying...';
+  try{
+    const r=await fetch(A+'/api/auth/verify-otp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:otpEmail,otp})});
+    const d=await r.json();
+    if(r.ok){tk=d.token;me=d.mentor;sessionStorage.setItem('at',tk);sessionStorage.setItem('cm',JSON.stringify(me));if(me.is_admin){sp('admin');loadAdmin()}else{sp('dashboard');loadD()}}
+    else al('la',d.error,'error')
+  }catch(e){al('la','Connection error','error')}
+  document.getElementById('btn-verify-otp').disabled=false;document.getElementById('btn-verify-otp').textContent='Verify & Login';
+}
+
+function otpBack(){document.getElementById('otp-step1').style.display='block';document.getElementById('otp-step2').style.display='none';document.getElementById('l-email').focus()}
+
+function logout(){tk=null;me=null;stu=[];vo=false;daOn=false;sessionStorage.clear();document.getElementById('l-email').value='';document.getElementById('l-otp').value='';otpBack();document.getElementById('sg').innerHTML='';document.getElementById('s-t').textContent='0';document.getElementById('s-d').textContent='0';document.getElementById('s-p').textContent='0';document.getElementById('pf').style.width='0%';document.getElementById('pt').textContent='0%';if(refreshInt){clearInterval(refreshInt);refreshInt=null}document.getElementById('dc').style.display='';document.getElementById('vc').style.display='none';document.getElementById('dac').style.display='none';document.getElementById('btn-vids').classList.remove('on');document.getElementById('btn-vids').textContent='Videos';document.getElementById('btn-da').classList.remove('on');document.getElementById('btn-da').textContent='Analytics';sp('auth')}
+
+// DASHBOARD
+async function loadD(){
+  document.getElementById('d-name').textContent=me.name;document.getElementById('d-tech').textContent=me.technology;
+  try{const r=await fetch(A+'/api/students',{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();stu=d.students;
+  document.getElementById('s-t').textContent=d.total;document.getElementById('s-d').textContent=d.submitted;document.getElementById('s-p').textContent=d.total-d.submitted;
+  const p=d.total?((d.submitted/d.total)*100).toFixed(1):0;document.getElementById('pf').style.width=p+'%';document.getElementById('pt').textContent=p+'% ('+d.submitted+'/'+d.total+')';
+  rGrid(stu)}catch(e){console.error(e)}
+}
+function rGrid(ss){
+  const g=document.getElementById('sg');g.innerHTML='';
+  ss.forEach((s,i)=>{const c=document.createElement('div');c.className='sc'+(s.video_submitted?' done':'');
+  c.style.animationDelay=(i*0.03)+'s';
+  let aiHtml='';
+  if(s.video_submitted&&s.mentor_analyzed){
+    aiHtml=`<div class="sc-ai"><span class="sc-score">${s.mentor_score}</span><span class="sc-level ${lvlCls(s.mentor_level)}">${s.mentor_level}</span></div>`
+  } else if(s.video_submitted&&!s.mentor_analyzed){
+    aiHtml=`<button class="sc-ai-btn" title="Evaluate student" onclick="event.stopPropagation();openMentorForm('${s.roll_no}')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>`
+  }
+  c.innerHTML=`<span class="sc-roll">${s.roll_no}</span>${aiHtml}<div class="chk ${s.video_submitted?'yes':'no'}">${s.video_submitted?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>':''}</div>`;
+  if(!s.video_submitted)c.addEventListener('click',()=>oRec(s.roll_no));else{c.style.cursor='pointer';c.title='View video';c.addEventListener('click',()=>{const url=s.video_url&&s.video_url.startsWith('http')?s.video_url:A+'/api/analysis/download/'+s.roll_no;oPlay(s.roll_no,url)})}
+  g.appendChild(c)})
+}
+
+// Mentor Manual Analysis Form
+async function openMentorForm(roll){
+  const s=stu.find(x=>x.roll_no===roll);
+  // Fetch options and existing analysis
+  const [optR,exR]=await Promise.all([
+    fetch(A+'/api/mentor/options',{headers:{'Authorization':'Bearer '+tk}}),
+    fetch(A+'/api/mentor/analyze/'+roll,{headers:{'Authorization':'Bearer '+tk}})
+  ]);
+  const opts=await optR.json();const ex=await exR.json();
+  
+  let html=`<div class="m-bg on" id="mentor-form-modal" style="z-index:1003"><div class="m-box" style="max-width:600px;max-height:90vh;overflow-y:auto">
+    <button class="m-x" onclick="document.getElementById('mentor-form-modal').remove()">&times;</button>
+    <div class="m-title">Evaluate: ${roll}</div>
+    <div style="color:var(--t2);font-size:12px;margin-bottom:16px">${s?.name||''}</div>
+    <div class="fg"><label>Score (1-10)</label><input type="number" id="mf-score" min="1" max="10" step="0.1" value="${ex.mentor_score||''}" placeholder="e.g. 6.5" style="padding:10px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:14px;font-family:inherit;width:100%"/></div>
+    <div class="fg"><label>Level</label><select id="mf-level" style="padding:10px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:13px;font-family:inherit;width:100%">
+      <option value="">-- Select --</option>
+      <option value="Beginner" ${ex.mentor_level==='Beginner'?'selected':''}>Beginner</option>
+      <option value="Intermediate" ${ex.mentor_level==='Intermediate'?'selected':''}>Intermediate</option>
+      <option value="Advanced" ${ex.mentor_level==='Advanced'?'selected':''}>Advanced</option>
+      <option value="Expert" ${ex.mentor_level==='Expert'?'selected':''}>Expert</option>
+    </select></div>
+    <div class="fg"><label>Positive Points (select all that apply)</label><div id="mf-pos" style="display:flex;flex-wrap:wrap;gap:4px">${opts.positives.map(p=>`<label style="display:flex;align-items:center;gap:4px;padding:4px 8px;background:${(ex.mentor_positives||[]).includes(p)?'rgba(34,197,94,.15)':'var(--s2)'};border:1px solid ${(ex.mentor_positives||[]).includes(p)?'rgba(34,197,94,.3)':'var(--bd)'};border-radius:5px;font-size:10px;cursor:pointer;transition:all .15s" onclick="this.style.background=this.querySelector('input').checked?'rgba(34,197,94,.15)':'var(--s2)'"><input type="checkbox" value="${p}" ${(ex.mentor_positives||[]).includes(p)?'checked':''} style="accent-color:var(--green);width:12px;height:12px"/>${p}</label>`).join('')}</div></div>
+    <div class="fg"><label>Areas to Improve (select all that apply)</label><div id="mf-imp" style="display:flex;flex-wrap:wrap;gap:4px">${opts.improvements.map(p=>`<label style="display:flex;align-items:center;gap:4px;padding:4px 8px;background:${(ex.mentor_improvements||[]).includes(p)?'rgba(234,179,8,.15)':'var(--s2)'};border:1px solid ${(ex.mentor_improvements||[]).includes(p)?'rgba(234,179,8,.3)':'var(--bd)'};border-radius:5px;font-size:10px;cursor:pointer;transition:all .15s" onclick="this.style.background=this.querySelector('input').checked?'rgba(234,179,8,.15)':'var(--s2)'"><input type="checkbox" value="${p}" ${(ex.mentor_improvements||[]).includes(p)?'checked':''} style="accent-color:var(--yellow);width:12px;height:12px"/>${p}</label>`).join('')}</div></div>
+    <div class="fg"><label>Suggestions (free text)</label><textarea id="mf-sug" rows="3" style="width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:12px;font-family:inherit;resize:vertical">${ex.mentor_suggestions||''}</textarea></div>
+    <button class="auth-btn" onclick="submitMentorForm('${roll}')">Save Evaluation</button>
+  </div></div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+
+async function submitMentorForm(roll){
+  const score=document.getElementById('mf-score').value;
+  const level=document.getElementById('mf-level').value;
+  const suggestions=document.getElementById('mf-sug').value;
+  const positives=[...document.querySelectorAll('#mf-pos input:checked')].map(x=>x.value);
+  const improvements=[...document.querySelectorAll('#mf-imp input:checked')].map(x=>x.value);
+  if(!score||!level)return alert('Score and Level are required');
+  try{
+    const r=await fetch(A+'/api/mentor/analyze/'+roll,{method:'POST',headers:{'Authorization':'Bearer '+tk,'Content-Type':'application/json'},body:JSON.stringify({score,level,suggestions,positives,improvements})});
+    const d=await r.json();
+    if(r.ok){document.getElementById('mentor-form-modal').remove();loadD();if(vo)loadV()}
+    else alert(d.error);
+  }catch(e){alert('Failed')}
+}
+
+// ANALYTICS
+let daOn=false;
+function togDA(){
+  daOn=!daOn;
+  document.getElementById('dc').style.display=daOn?'none':'';
+  document.getElementById('vc').style.display='none';
+  document.getElementById('dac').style.display=daOn?'block':'none';
+  document.getElementById('btn-da').classList.toggle('on',daOn);
+  document.getElementById('btn-da').textContent=daOn?'Dashboard':'Analytics';
+  if(vo){vo=false;document.getElementById('btn-vids').classList.remove('on');document.getElementById('btn-vids').textContent='Videos'}
+  if(daOn)loadDA();
+}
+async function loadDA(){
+  document.getElementById('da-loading').style.display='block';document.getElementById('da-body').style.display='none';
+  try{
+    const r=await fetch(A+'/api/analytics/dashboard',{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+    if(!r.ok)throw new Error(d.error);
+    document.getElementById('da-title').textContent=(d.technology||me.technology)+' — Analytics';
+    const o=d.overview,av=d.averages;
+    // Overview cards
+    document.getElementById('da-overview').innerHTML=
+      `<div class="da-card"><div class="da-card-v" style="color:var(--accent)">${o.total}</div><div class="da-card-l">Total Students</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--green)">${o.submitted}</div><div class="da-card-l">Submitted</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--t3)">${o.pending}</div><div class="da-card-l">Pending</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--cyan)">${o.analyzed}</div><div class="da-card-l">AI Analyzed</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--accent)">${o.completion}%</div><div class="da-card-l">Completion</div></div>`;
+    // Avg scores
+    document.getElementById('da-avgs').innerHTML=
+      `<div class="da-card"><div class="da-card-v" style="color:${scClr(av.overall)}">${av.overall||'-'}</div><div class="da-card-l">Avg Score</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--blue)">${av.communication||'-'}</div><div class="da-card-l">Avg Comm</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--purple)">${av.confidence||'-'}</div><div class="da-card-l">Avg Confidence</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--cyan)">${av.eye_contact||'-'}</div><div class="da-card-l">Avg Eye Contact</div></div>`+
+      `<div class="da-card"><div class="da-card-v" style="color:var(--accent)">${av.content||'-'}</div><div class="da-card-l">Avg Content</div></div>`;
+    // Levels
+    const lv=d.levels,ltot=lv.Expert+lv.Advanced+lv.Intermediate+lv.Beginner||1;
+    document.getElementById('da-levels').innerHTML=
+      `<div class="da-card" style="flex:1;min-width:120px"><div class="da-card-v" style="color:var(--purple)">${lv.Expert}</div><div class="da-card-l">Expert (${((lv.Expert/ltot)*100).toFixed(0)}%)</div></div>`+
+      `<div class="da-card" style="flex:1;min-width:120px"><div class="da-card-v" style="color:var(--green)">${lv.Advanced}</div><div class="da-card-l">Advanced (${((lv.Advanced/ltot)*100).toFixed(0)}%)</div></div>`+
+      `<div class="da-card" style="flex:1;min-width:120px"><div class="da-card-v" style="color:var(--yellow)">${lv.Intermediate}</div><div class="da-card-l">Intermediate (${((lv.Intermediate/ltot)*100).toFixed(0)}%)</div></div>`+
+      `<div class="da-card" style="flex:1;min-width:120px"><div class="da-card-v" style="color:var(--red)">${lv.Beginner}</div><div class="da-card-l">Beginner (${((lv.Beginner/ltot)*100).toFixed(0)}%)</div></div>`;
+    // Tech table
+    // Tech table — hide for mentors (they only see their own tech)
+    if(d.byTechnology&&d.byTechnology.length){
+      document.getElementById('da-tech-section').style.display='';
+      document.getElementById('da-tech').innerHTML=`<thead><tr><th>Technology</th><th>Total</th><th>Submitted</th><th>Analyzed</th><th>Avg Score</th><th>Completion</th></tr></thead><tbody>`+
+        d.byTechnology.map(t=>`<tr><td style="font-weight:600">${t.technology}</td><td>${t.total}</td><td>${t.submitted}</td><td>${t.analyzed}</td><td style="color:${scClr(t.avg_score)};font-weight:600">${t.avg_score||'-'}</td><td><div style="display:flex;align-items:center;gap:6px">${t.completion}%<div class="da-prog" style="width:60px"><div class="da-prog-f" style="width:${t.completion}%;background:var(--accent)"></div></div></div></td></tr>`).join('')+`</tbody>`;
+      document.getElementById('da-tech').className='da-tbl';
+    }else{document.getElementById('da-tech-section').style.display='none'}
+    // Mentor table
+    document.getElementById('da-mentor').innerHTML=`<thead><tr><th>Mentor</th><th>Tech</th><th>Pool</th><th>Total</th><th>Done</th><th>Avg</th><th>Progress</th></tr></thead><tbody>`+
+      d.byMentor.map(m=>`<tr><td style="font-weight:600">${m.name}</td><td>${m.technology}</td><td>${m.pool}</td><td>${m.total}</td><td>${m.submitted}</td><td style="color:${scClr(m.avg_score)};font-weight:600">${m.avg_score||'-'}</td><td><div style="display:flex;align-items:center;gap:6px">${m.completion}%<div class="da-prog" style="width:60px"><div class="da-prog-f" style="width:${m.completion}%;background:${parseFloat(m.completion)>=80?'var(--green)':parseFloat(m.completion)>=50?'var(--yellow)':'var(--red)'}"></div></div></div></td></tr>`).join('')+`</tbody>`;
+    document.getElementById('da-mentor').className='da-tbl';
+    // Top/Bottom
+    document.getElementById('da-top').innerHTML=d.topPerformers.map((s,i)=>`<div class="da-rank"><div><span style="color:var(--t3);margin-right:8px">#${i+1}</span><span class="da-rank-n">${s.roll_no}</span><span style="color:var(--t3);margin-left:6px;font-size:10px">${s.name||''}</span></div><span class="da-rank-s" style="color:var(--green)">${s.score}</span></div>`).join('')||'<div class="nv">No data yet</div>';
+    document.getElementById('da-bottom').innerHTML=d.needsImprovement.map((s,i)=>`<div class="da-rank"><div><span style="color:var(--t3);margin-right:8px">#${i+1}</span><span class="da-rank-n">${s.roll_no}</span><span style="color:var(--t3);margin-left:6px;font-size:10px">${s.name||''}</span></div><span class="da-rank-s" style="color:var(--red)">${s.score}</span></div>`).join('')||'<div class="nv">No data yet</div>';
+
+    document.getElementById('da-loading').style.display='none';document.getElementById('da-body').style.display='block';
+  }catch(e){document.getElementById('da-loading').innerHTML='<span style="color:var(--red)">Failed: '+e.message+'</span>'}
+}
+function scClr(v){v=parseFloat(v);return v>=7?'var(--green)':v>=5?'var(--yellow)':'var(--red)'}
+async function resyncScores(){
+  document.getElementById('btn-resync').textContent='Syncing...';document.getElementById('btn-resync').disabled=true;
+  try{const r=await fetch(A+'/api/analytics/resync',{method:'POST',headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+  alert('Synced! Fixed '+d.fixed+' of '+d.total_checked+' students.');loadDA();loadD();}catch(e){alert('Failed')}
+  document.getElementById('btn-resync').textContent='Sync Scores';document.getElementById('btn-resync').disabled=false;
+}
+
+// SEARCH
+function searchStu(){
+  const q=document.getElementById('stu-search').value.toLowerCase().trim();
+  if(!q){rGrid(stu);return}
+  const filtered=stu.filter(s=>s.roll_no.toLowerCase().includes(q)||(s.name&&s.name.toLowerCase().includes(q)));
+  rGrid(filtered);
+}
+
+// Auto-refresh to pick up AI scores
+let refreshInt=null;
+function startAutoRefresh(){if(refreshInt)clearInterval(refreshInt);refreshInt=setInterval(async()=>{const pending=stu.filter(s=>s.video_submitted&&!s.ai_report_generated);if(pending.length===0){clearInterval(refreshInt);refreshInt=null;return}await loadD()},8000)}
+
+// VIDEOS
+function togV(){vo=!vo;const dc=document.getElementById('dc'),vc=document.getElementById('vc'),b=document.getElementById('btn-vids');
+document.getElementById('dac').style.display='none';if(daOn){daOn=false;document.getElementById('btn-da').classList.remove('on');document.getElementById('btn-da').textContent='Analytics'}
+if(vo){dc.style.display='none';vc.style.display='block';b.classList.add('on');b.textContent='Dashboard';loadV()}
+else{dc.style.display='';vc.style.display='none';b.classList.remove('on');b.textContent='Videos'}}
+
+async function loadV(){
+  const g=document.getElementById('vg'),nv=document.getElementById('nv');g.innerHTML='<div class="nv">Loading...</div>';
+  try{const r=await fetch(A+'/api/students',{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();stu=d.students;
+  const sub=d.students.filter(s=>s.video_submitted);if(!sub.length){g.innerHTML='';nv.style.display='block';return}
+  nv.style.display='none';g.innerHTML='';
+  sub.forEach((s,i)=>{const url=s.video_url&&s.video_url.startsWith('http')?s.video_url:A+'/api/analysis/download/'+s.roll_no;
+  let aiLine='';
+  if(s.mentor_analyzed){aiLine=`<div class="vc-ai"><span class="sc-score">${s.mentor_score}/10</span><span class="sc-level ${lvlCls(s.mentor_level)}">${s.mentor_level}</span></div>`}
+  else{aiLine=`<div class="vc-ai"><button class="sc-ai-btn" style="gap:4px;display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:var(--accent);font-family:inherit" onclick="event.stopPropagation();openMentorForm('${s.roll_no}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Evaluate</button></div>`}
+  const c=document.createElement('div');c.className='vc';c.style.animationDelay=(i*0.05)+'s';
+  c.innerHTML=`<video src="${url}" preload="metadata" onclick="oPlay('${s.roll_no}','${url}')"></video><div class="vc-i"><div class="vc-r">${s.roll_no}</div>${s.name?'<div class="vc-n">'+s.name+'</div>':''}${aiLine}<div class="vc-acts"><button class="va va-p" onclick="oPlay('${s.roll_no}','${url}')">Play</button><a class="va va-d" href="${A}/api/analysis/download/${s.roll_no}" download>Download</a><button class="va va-r" onclick="openMentorForm('${s.roll_no}')">${s.mentor_analyzed?'Edit Eval':'Evaluate'}</button><button class="va va-x" onclick="oDel('${s.roll_no}')">Delete</button></div></div>`;
+  g.appendChild(c)})}catch(e){g.innerHTML='<div class="nv" style="color:var(--red)">Failed.</div>'}
+}
+
+// Mentor evaluates from video gallery — handled by openMentorForm
+
+function oPlay(roll,url){
+  const s=stu.find(x=>x.roll_no===roll);
+  document.getElementById('pr').textContent=roll;
+  document.getElementById('pr-name').textContent=s?.name||'';
+  document.getElementById('pv').src=url;
+  const aiDiv=document.getElementById('pr-ai');
+  if(s?.mentor_analyzed){aiDiv.innerHTML=`<span class="sc-score">${s.mentor_score}/10</span><span class="sc-level ${lvlCls(s.mentor_level)}">${s.mentor_level}</span>`}else{aiDiv.innerHTML=''}
+  let actHtml=`<a class="va va-d" href="${A}/api/analysis/download/${roll}" download style="flex:0;padding:8px 18px">Download</a>`;
+  actHtml+=`<button class="va va-r" onclick="cPlay();openMentorForm('${roll}')" style="flex:0;padding:8px 18px">${s?.mentor_analyzed?'Edit Eval':'Evaluate'}</button>`;
+  actHtml+=`<button class="va va-x" onclick="cPlay();oDel('${roll}')" style="flex:0;padding:8px 18px">Delete</button>`;
+  document.getElementById('pr-acts').innerHTML=actHtml;
+  document.getElementById('pm').classList.add('on')
+}
+function cPlay(){document.getElementById('pv').pause();document.getElementById('pv').src='';document.getElementById('pm').classList.remove('on')}
+function oDel(r){dr=r;document.getElementById('dr').textContent=r;document.getElementById('dm').classList.add('on')}
+function cDel(){dr=null;document.getElementById('dm').classList.remove('on')}
+async function doDel(){if(!dr)return;document.getElementById('bdc').disabled=true;try{const r=await fetch(A+'/api/videos/'+dr,{method:'DELETE',headers:{'Authorization':'Bearer '+tk}});if((await r.json()).success){cDel();loadV();loadD()}}catch(e){}document.getElementById('bdc').disabled=false;cDel()}
+
+// REPORT
+async function genRpt(roll){
+  document.getElementById('rptm').classList.add('on');document.getElementById('rpt-load').style.display='block';document.getElementById('rpt-body').style.display='none';
+  try{
+    const r=await fetch(A+'/api/ai/report/'+roll,{method:'POST',headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+    if(!r.ok)throw new Error(d.error||'Failed');
+    const sr=await fetch(A+'/api/ai/report/'+roll,{headers:{'Authorization':'Bearer '+tk}});const sd=await sr.json();
+    renderReport(sd.report,sd.student,sd.video_url,sd.video_duration);
+  }catch(e){document.getElementById('rpt-load').innerHTML='<div style="color:var(--red)">'+e.message+'</div>'}
+}
+function renderReport(r,s,vurl,vdur){
+  document.getElementById('rpt-load').style.display='none';const b=document.getElementById('rpt-body');b.style.display='block';
+  const lc=lvlCls(r.level);
+  const fillers=(r.communication?.filler_words||[]).map(f=>`<span class="rt rt-b">"${f.word}" ×${f.count}</span>`).join('');
+  const phrases=(r.communication?.strong_phrases||[]).map(p=>`<span class="rt rt-g">${p}</span>`).join('');
+  const strengths=(r.strengths||[]).map(s=>`<li>${s}</li>`).join('');
+  const imps=(r.improvements||[]).map(i=>`<li>${i}</li>`).join('');
+
+  b.innerHTML=`
+    <div class="rpt-hdr"><div style="font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.5px">AI Assessment Report</div>
+    <div style="display:flex;gap:6px"><button class="rpt-dl-btn" onclick="dlRpt()">↓ PDF</button><button class="m-x" style="position:static" onclick="document.getElementById('rptm').classList.remove('on')">&times;</button></div></div>
+    <div class="rpt-stu"><div class="rpt-av">${(s.name||'?')[0]}</div><div><div class="rpt-name">${s.name||s.roll_no}</div><div class="rpt-meta">${s.roll_no} · ${s.technology} · ${s.college||''} · ${s.pool||''}</div></div>
+    <div class="rpt-overall"><div class="rpt-big" style="color:var(${r.overall_score>=7?'--green':r.overall_score>=5?'--yellow':'--red'})">${r.overall_score}</div><div class="rpt-lbl">Overall /10</div></div></div>
+    <div class="rpt-lvl"><span class="rpt-lvl-tag sc-level ${lc}">${r.level}</span><div class="rpt-bar"><div class="rpt-bar-f" style="width:${r.interview_readiness}%"></div></div><div class="rpt-pct">${r.interview_readiness}%</div></div>
+    ${mkSec('Communication','--blue',r.communication,[['Clarity','clarity'],['Vocabulary','vocabulary'],['Fluency','fluency'],['Grammar','grammar'],['Pace','pace']],fillers+phrases)}
+    ${mkSec('Confidence','--purple',r.confidence,[['Voice','voice_steadiness'],['Posture','posture'],['Nervousness','nervousness'],['Gestures','gestures']])}
+    ${mkSec('Eye Contact','--cyan',r.eye_contact,[['Contact %','contact_percentage'],['Pleasant','pleasantness'],['Expression','expression_match']])}
+    ${mkSec('Content','--accent',r.content,[['Opening','opening'],['Background','background'],['Skills','skills_projects'],['Closing','closing']])}
+    <div class="rpt-cols"><div class="rpt-col str"><div class="rpt-col-h" style="color:var(--green)">Strengths</div><ul>${strengths}</ul></div><div class="rpt-col imp"><div class="rpt-col-h" style="color:var(--yellow)">Improve</div><ul>${imps}</ul></div></div>
+    <div class="rpt-bottom">
+      <div class="rpt-bcat"><div class="rpt-bcat-v" style="color:var(--blue)">${r.communication?.score||'-'}</div><div class="rpt-bcat-l">Comm.</div></div>
+      <div class="rpt-bcat"><div class="rpt-bcat-v" style="color:var(--purple)">${r.confidence?.score||'-'}</div><div class="rpt-bcat-l">Confidence</div></div>
+      <div class="rpt-bcat"><div class="rpt-bcat-v" style="color:var(--cyan)">${r.eye_contact?.score||'-'}</div><div class="rpt-bcat-l">Eye Contact</div></div>
+      <div class="rpt-bcat"><div class="rpt-bcat-v" style="color:var(--accent)">${r.content?.score||'-'}</div><div class="rpt-bcat-l">Content</div></div>
+    </div>
+    ${r.summary?'<div style="font-size:11px;color:var(--t2);line-height:1.6;margin-bottom:12px;padding:10px;background:var(--s2);border-radius:7px">'+r.summary+'</div>':''}
+    <div class="rpt-foot">Gemini AI · SelfIntro Portal</div>`;
+}
+function mkSec(name,color,data,fields,extra){
+  if(!data)return '';
+  const bars=fields.map(([l,k])=>{const v=data[k]||0;const c=v>=7?'--green':v>=5?'--yellow':'--red';return `<div class="sr"><div class="sr-l">${l}</div><div class="sr-bg"><div class="sr-f" style="width:${Math.min(v*10,100)}%;background:var(${c})"></div></div><div class="sr-v" style="color:var(${c})">${v}</div></div>`}).join('');
+  return `<div class="rpt-sec"><div class="rpt-sec-h"><div class="rpt-dot" style="background:var(${color})"></div>${name}<div class="rpt-sec-sc" style="color:var(${color})">${data.score||'-'}</div></div><div class="rpt-sec-bd">${bars}${data.feedback?'<div class="rpt-fb">'+data.feedback+'</div>':''}${extra?'<div class="rpt-tags">'+extra+'</div>':''}</div></div>`
+}
+function dlRpt(){const el=document.getElementById('rpt-body');const w=window.open('','_blank');
+w.document.write('<html><head><title>AI Report</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>body{font-family:"IBM Plex Sans",sans-serif;background:#fff;color:#1a1a2e;padding:24px;font-size:12px;line-height:1.5}'+document.querySelector('style').textContent.replace(/var\(--bg\)/g,'#fff').replace(/var\(--s1\)/g,'#f8f8fa').replace(/var\(--s2\)/g,'#f0f0f4').replace(/var\(--bd\)/g,'#ddd').replace(/var\(--t1\)/g,'#1a1a2e').replace(/var\(--t2\)/g,'#555').replace(/var\(--t3\)/g,'#888')+'@media print{.rpt-dl-btn,.m-x{display:none!important}}</style></head><body>'+el.innerHTML+'</body></html>');
+w.document.close();setTimeout(()=>w.print(),500)}
+
+// REC
+async function oRec(roll){cr=roll;document.getElementById('rr').textContent='Roll No: '+roll;document.getElementById('rm').classList.add('on');
+document.getElementById('bs').style.display='';document.getElementById('bs').disabled=false;document.getElementById('bu').style.display='none';document.getElementById('bu').disabled=true;document.getElementById('bc').style.display='';
+document.getElementById('tm').classList.remove('on','warn');document.getElementById('rd').classList.remove('on');document.getElementById('rs').textContent='Click Start when ready.';document.getElementById('rs').className='status';tl=60;uTm();
+try{ms=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:true});document.getElementById('rv').srcObject=ms}catch(e){document.getElementById('rs').textContent='Camera denied.';document.getElementById('rs').className='status err';document.getElementById('bs').disabled=true}}
+function cRec(){stopR(false);stopC();document.getElementById('rm').classList.remove('on');cr=null}
+function stopC(){if(ms){ms.getTracks().forEach(t=>t.stop());ms=null}document.getElementById('rv').srcObject=null}
+
+document.getElementById('bs').addEventListener('click',()=>{ch=[];let m='video/webm;codecs=vp9,opus';if(!MediaRecorder.isTypeSupported(m))m='video/webm';
+try{mr=new MediaRecorder(ms,{mimeType:m})}catch(e){mr=new MediaRecorder(ms)}
+mr.ondataavailable=e=>{if(e.data&&e.data.size>0)ch.push(e.data)};mr.start(1000);rm=mr.mimeType||'video/webm';rs=Date.now();tl=60;
+document.getElementById('bs').style.display='none';document.getElementById('bu').style.display='';document.getElementById('bu').disabled=false;
+document.getElementById('tm').classList.add('on');document.getElementById('rd').classList.add('on');document.getElementById('rs').textContent='Recording...';document.getElementById('rs').className='status';
+ti=setInterval(()=>{const e=(Date.now()-rs)/1000;tl=Math.max(0,60-e);uTm();if(tl<=10)document.getElementById('tm').classList.add('warn');if(tl<=0){clearInterval(ti);stopR(true)}},100)});
+document.getElementById('bu').addEventListener('click',()=>stopR(true));
+function uTm(){document.getElementById('tm').textContent=Math.floor(tl/60)+':'+String(Math.floor(tl%60)).padStart(2,'0')}
+function stopR(sub){if(ti){clearInterval(ti);ti=null}document.getElementById('rd').classList.remove('on');
+if(mr&&mr.state!=='inactive'){if(sub){mr.onstop=()=>subV();mr.stop()}else mr.stop()}else if(sub&&ch.length>0)subV()}
+async function subV(){if(!ch.length){document.getElementById('rs').textContent='No data.';document.getElementById('rs').className='status err';return}
+document.getElementById('bu').disabled=true;document.getElementById('bc').style.display='none';document.getElementById('rc').style.display='none';
+document.getElementById('rs').textContent='Uploading...';document.getElementById('rs').className='status up';
+const dur=(Date.now()-rs)/1000,blob=new Blob(ch,{type:rm});if(!blob.size){document.getElementById('rs').textContent='Empty.';document.getElementById('rs').className='status err';return}
+const fd=new FormData();fd.append('video',blob,cr+'.webm');fd.append('duration',dur.toFixed(2));
+try{const r=await fetch(A+'/api/videos/'+cr,{method:'POST',headers:{'Authorization':'Bearer '+tk},body:fd});const d=await r.json();
+if(r.ok){document.getElementById('rs').textContent='Video submitted!';document.getElementById('rs').className='status ok';setTimeout(()=>{cRec();document.getElementById('rc').style.display='';loadD()},1500)}
+else throw new Error(d.error||'Failed')}catch(e){document.getElementById('rs').textContent=e.message;document.getElementById('rs').className='status err';document.getElementById('bu').disabled=false;document.getElementById('bc').style.display='';document.getElementById('rc').style.display=''}}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('rptm').classList.contains('on'))document.getElementById('rptm').classList.remove('on');else if(document.getElementById('pm').classList.contains('on'))cPlay();else if(document.getElementById('dm').classList.contains('on'))cDel();else if(document.getElementById('rm').classList.contains('on'))cRec()}});
+// ==================== ADMIN ====================
+function admTab(t){
+  document.getElementById('adm-dash').style.display=t==='dash'?'':'none';
+  document.getElementById('adm-stu').style.display=t==='students'?'':'none';
+  document.getElementById('admin-tab-dash').style.cssText=t==='dash'?'background:var(--accent);color:#fff;border-color:var(--accent)':'';
+  document.getElementById('admin-tab-stu').style.cssText=t==='students'?'background:var(--accent);color:#fff;border-color:var(--accent)':'';
+  if(t==='students')admSearch();
+}
+async function loadAdmin(){
+  document.getElementById('adm-loading').style.display='block';document.getElementById('adm-body').style.display='none';
+  try{
+    const r=await fetch(A+'/api/admin/dashboard',{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+    if(!r.ok)throw new Error(d.error);
+    // Overview — clickable for tech breakdown
+    const o=d.overview;
+    const admTechData=d.byTechnology; // store for popup use
+    window._admTechData=admTechData;
+    document.getElementById('adm-overview').innerHTML=`
+      <div class="stat" style="cursor:pointer" onclick="admCardDetail('Total','total')"><div class="stat-v" style="color:var(--accent)">${o.total}</div><div class="stat-l">Total</div></div>
+      <div class="stat" style="cursor:pointer" onclick="admCardDetail('Submitted','submitted')"><div class="stat-v" style="color:var(--green)">${o.submitted}</div><div class="stat-l">Submitted</div></div>
+      <div class="stat" style="cursor:pointer" onclick="admCardDetail('Pending','pending')"><div class="stat-v" style="color:var(--t3)">${o.pending}</div><div class="stat-l">Pending</div></div>
+      <div class="stat" style="cursor:pointer" onclick="admCardDetail('Analyzed','analyzed')"><div class="stat-v" style="color:var(--blue)">${o.analyzed}</div><div class="stat-l">Analyzed</div></div>
+      <div class="stat" style="cursor:pointer" onclick="admCardDetail('Completion','completion')"><div class="stat-v" style="color:var(--accent)">${o.completion}%</div><div class="stat-l">Completion</div></div>`;
+    // Levels — clickable for tech breakdown
+    const totalLvl=Object.values(d.levels).reduce((a,b)=>a+b,0)||1;
+    document.getElementById('adm-levels').innerHTML=Object.entries(d.levels).map(([l,c])=>{
+      const col=l==='Expert'?'--purple':l==='Advanced'?'--green':l==='Intermediate'?'--yellow':'--red';
+      return `<div class="stat" style="cursor:pointer" onclick="admLevelDetail('${l}')"><div class="stat-v" style="color:var(${col})">${c}</div><div class="stat-l">${l} (${((c/totalLvl)*100).toFixed(0)}%)</div></div>`
+    }).join('');
+    // Day-wise chart — only dates with actual submissions, clickable for breakdown
+    admDayData=d.dayWise;
+    if(d.dayWise.length){
+      const maxC=Math.max(...d.dayWise.map(x=>x.count));
+      const formatDate=(d)=>{const p=d.split('-');return p[2]+'/'+p[1]};
+      document.getElementById('adm-daychart').innerHTML=`<div style="display:flex;align-items:flex-end;gap:6px;height:140px;padding-bottom:30px;position:relative">${d.dayWise.map(x=>`<div style="flex:1;max-width:60px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer" onclick="admDayDetail('${x.date}')" title="Click for tech & mentor breakdown"><div style="font-size:10px;color:var(--accent);font-weight:600">${x.count}</div><div style="width:100%;background:linear-gradient(to top,var(--accent),var(--accent2));border-radius:4px 4px 0 0;height:${Math.max((x.count/maxC)*90,4)}px;transition:all .3s" onmouseover="this.style.filter='brightness(1.3)'" onmouseout="this.style.filter=''"></div><div style="font-size:9px;color:var(--t2);white-space:nowrap;margin-top:2px">${formatDate(x.date)}</div></div>`).join('')}</div>`;
+    }else{document.getElementById('adm-daychart').innerHTML='<div class="nv">No submissions yet</div>'}
+    // Tech table — with pending column
+    const thStyle='padding:8px 12px;text-align:left;border-bottom:1px solid var(--bd);color:var(--t3);font-size:10px;text-transform:uppercase';
+    const tdStyle='padding:8px 12px;border-bottom:1px solid var(--bd)';
+    document.getElementById('adm-tech').innerHTML=`<tr><th style="${thStyle}">Technology</th><th style="${thStyle}">Total</th><th style="${thStyle}">Submitted</th><th style="${thStyle}">Pending</th><th style="${thStyle}">Analyzed</th><th style="${thStyle}">Avg Score</th><th style="${thStyle}">Completion</th></tr>`+d.byTechnology.map(t=>`<tr><td style="${tdStyle};font-weight:600;color:var(--accent)">${t.technology}</td><td style="${tdStyle}">${t.total}</td><td style="${tdStyle};color:var(--green)">${t.submitted}</td><td style="${tdStyle};color:var(--red)">${t.pending}</td><td style="${tdStyle};color:var(--blue)">${t.analyzed}</td><td style="${tdStyle};font-weight:600">${t.avg_score||'-'}</td><td style="${tdStyle}"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:4px;background:var(--s2);border-radius:2px;overflow:hidden"><div style="height:100%;background:var(--accent);width:${t.completion}%;border-radius:2px"></div></div><span style="font-size:10px;color:var(--t2)">${t.completion}%</span></div></td></tr>`).join('');
+    // Mentor table
+    document.getElementById('adm-mentor').innerHTML=`<tr><th style="${thStyle}">Mentor</th><th style="${thStyle}">Technology</th><th style="${thStyle}">Pool</th><th style="${thStyle}">Total</th><th style="${thStyle}">Submitted</th><th style="${thStyle}">Completion</th></tr>`+d.byMentor.map(m=>`<tr><td style="${tdStyle};font-weight:500">${m.name}</td><td style="${tdStyle};color:var(--t2)">${m.technology}</td><td style="${tdStyle};color:var(--t3)">${m.pool}</td><td style="${tdStyle}">${m.total}</td><td style="${tdStyle};color:var(--green)">${m.submitted}</td><td style="${tdStyle}"><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;height:4px;background:var(--s2);border-radius:2px;overflow:hidden"><div style="height:100%;background:${parseFloat(m.completion)>=80?'var(--green)':parseFloat(m.completion)>=50?'var(--yellow)':'var(--red)'};width:${m.completion}%;border-radius:2px"></div></div><span style="font-size:10px">${m.completion}%</span></div></td></tr>`).join('');
+    // Top/Bottom
+    const renderList=(arr,el,isTop)=>{document.getElementById(el).innerHTML=arr.map((s,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--s1);border:1px solid var(--bd);border-radius:6px;margin-bottom:4px;font-size:11px;cursor:pointer" onclick="admViewStudent('${s.roll_no}')"><span style="font-weight:700;color:${isTop?'var(--green)':'var(--red)'}; width:20px">#${i+1}</span><span style="flex:1">${s.roll_no} — ${s.name||''}</span><span style="font-weight:600;color:${isTop?'var(--green)':'var(--red)'}">${s.score}</span><span style="font-size:9px;color:var(--t3)">${s.technology}</span></div>`).join('')||'<div class="nv">No data</div>'};
+    renderList(d.topPerformers,'adm-top',true);renderList(d.needsImprovement,'adm-bottom',false);
+    // Populate tech filter
+    const tf=document.getElementById('adm-tech-filter');tf.innerHTML='<option value="">All Technologies</option>';d.byTechnology.forEach(t=>{const o=document.createElement('option');o.value=t.technology;o.textContent=t.technology;tf.appendChild(o)});
+    document.getElementById('adm-loading').style.display='none';document.getElementById('adm-body').style.display='block';
+  }catch(e){document.getElementById('adm-loading').innerHTML='<div style="color:var(--red)">'+e.message+'</div>'}
+}
+let admSearchTimer=null, admPage=1;
+function admSearch(pg){
+  admPage=pg||1;
+  clearTimeout(admSearchTimer);admSearchTimer=setTimeout(async()=>{
+    const q=document.getElementById('adm-search').value.trim();
+    const tech=document.getElementById('adm-tech-filter').value;
+    const status=document.getElementById('adm-status-filter').value;
+    let url=A+'/api/admin/students?page='+admPage+'&';
+    if(q)url+='search='+encodeURIComponent(q)+'&';
+    if(tech)url+='technology='+encodeURIComponent(tech)+'&';
+    if(status)url+='status='+status+'&';
+    try{
+      const r=await fetch(url,{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+      const thS='padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);color:var(--t3);font-size:10px;text-transform:uppercase';
+      const tdS='padding:8px 10px;border-bottom:1px solid var(--bd);font-size:11px';
+      document.getElementById('adm-stu-table').innerHTML=`<tr><th style="${thS}">Roll No</th><th style="${thS}">Name</th><th style="${thS}">Tech</th><th style="${thS}">Mentor</th><th style="${thS}">Status</th><th style="${thS}">AI Analysis</th><th style="${thS}">Actions</th></tr>`+
+        d.students.map(s=>{
+          const gDone=s.ai_report_generated,oDone=s.openai_generated,cDone=s.anthropic_generated,mDone=s.mentor_analyzed;
+          const scCol=(v)=>{v=parseFloat(v);return v>=7?'34,197,94':v>=5?'234,179,8':'239,68,68'};
+          const mkBtn=(title,imgUrl,done,score,provider)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:36px">
+            <button title="${title}" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;cursor:pointer;padding:0" onclick="adminRunAI('${provider}','${s.roll_no}',this,'${title.charAt(0)}')"><img src="${imgUrl}" style="width:20px;height:20px;object-fit:contain;${!done?'opacity:0.3;filter:grayscale(1) brightness(2)':''}" /></button>
+            ${done&&score?`<div style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(${scCol(score)},0.12);color:rgb(${scCol(score)});border:1px solid rgba(${scCol(score)},0.25)">${score}</div>`:`<div style="min-height:14px"></div>`}
+          </div>`;
+          const geminiImg='https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Google_Bard_logo.svg/1200px-Google_Bard_logo.svg.png';
+          const openaiImg='https://socialmarketing90.com/wp-content/uploads/2023/12/OpenAI-Insta-Version-SVG-8.svg';
+          const claudeImg='https://upload.wikimedia.org/wikipedia/commons/b/b0/Claude_AI_symbol.svg';
+          const mentorImg='https://cdn-icons-png.flaticon.com/512/9187/9187532.png';
+          const gScore=s.ai_score,oScore=s.openai_report?.overall_score,cScore=s.anthropic_report?.overall_score,mScore=s.mentor_score;
+          const aiIcons=s.video_submitted?`<div style="display:flex;gap:6px;align-items:flex-start" id="ai-${s.roll_no}">
+            ${mkBtn('Gemini',geminiImg,gDone,gScore,'gemini')}
+            ${mkBtn('OpenAI',openaiImg,oDone,oScore,'openai')}
+            ${mkBtn('Claude',claudeImg,cDone,cScore,'anthropic')}
+            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;width:36px">
+              <div title="Mentor" style="width:30px;height:30px;display:flex;align-items:center;justify-content:center"><img src="${mentorImg}" style="width:20px;height:20px;object-fit:contain;${!mDone?'opacity:0.3;filter:grayscale(1) brightness(2)':''}" /></div>
+              ${mDone&&mScore?`<div style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(${scCol(mScore)},0.12);color:rgb(${scCol(mScore)});border:1px solid rgba(${scCol(mScore)},0.25)">${mScore}</div>`:`<div style="min-height:14px"></div>`}
+            </div>
+          </div>`:'';
+          return `<tr><td style="${tdS};font-weight:600;color:var(--accent)">${s.roll_no}</td><td style="${tdS}">${s.name||''}</td><td style="${tdS};color:var(--t2)">${s.technology}</td><td style="${tdS};color:var(--t2)">${s.support_mentor_id?.name||''}</td><td style="${tdS}">${s.video_submitted?'<span style="color:var(--green)">Submitted</span>':'<span style="color:var(--t3)">Pending</span>'}</td><td style="${tdS}">${aiIcons}</td><td style="${tdS}"><div style="display:flex;gap:4px">${s.video_submitted?`<button class="va va-r" style="padding:3px 8px;font-size:10px" onclick="adminRunAllAI('${s.roll_no}',this)">Run All AI</button><button class="va va-p" style="padding:3px 8px;font-size:10px" onclick="admCompare('${s.roll_no}')">Compare</button><button class="va va-d" style="padding:3px 8px;font-size:10px" onclick="admViewStudent('${s.roll_no}')">Play</button>`:''}</div></td></tr>`}).join('');
+      // Pagination
+      let pgHtml=`<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:11px;color:var(--t2)"><span>Showing ${(d.page-1)*d.perPage+1}-${Math.min(d.page*d.perPage,d.total)} of ${d.total}</span><div style="display:flex;gap:4px">`;
+      if(d.page>1)pgHtml+=`<button class="btn-bk" onclick="admSearch(${d.page-1})">← Prev</button>`;
+      const startPg=Math.max(1,d.page-2),endPg=Math.min(d.totalPages,d.page+2);
+      for(let p=startPg;p<=endPg;p++){pgHtml+=`<button class="btn-bk" style="${p===d.page?'background:var(--accent);color:#fff;border-color:var(--accent)':''}" onclick="admSearch(${p})">${p}</button>`}
+      if(d.page<d.totalPages)pgHtml+=`<button class="btn-bk" onclick="admSearch(${d.page+1})">Next →</button>`;
+      pgHtml+=`</div></div>`;
+      document.getElementById('adm-stu-table').insertAdjacentHTML('afterend','<div id="adm-pag">'+pgHtml+'</div>');
+      const oldPag=document.querySelectorAll('#adm-pag');if(oldPag.length>1)oldPag[0].remove();
+    }catch(e){console.error(e)}
+  },300);
+}
+
+// Admin: trigger AI analysis
+async function adminRunAI(provider,roll,btn,letter){
+  btn.disabled=true;
+  const origHTML=btn.innerHTML;
+  btn.innerHTML=`<span style="display:inline-block;width:14px;height:14px;border:2px solid var(--t3);border-top-color:var(--accent);border-radius:50%;animation:aispin .6s linear infinite"></span>`;
+  try{
+    const r=await fetch(A+'/api/admin/ai/'+provider+'/'+roll,{method:'POST',headers:{'Authorization':'Bearer '+tk}});
+    const d=await r.json();
+    if(r.ok){
+      const score=d.report?.overall_score||'';
+      const v=parseFloat(score);
+      const col=v>=7?'34,197,94':v>=5?'234,179,8':'239,68,68';
+      btn.innerHTML=origHTML;
+      const img=btn.querySelector('img');
+      if(img){img.style.filter='';img.style.opacity='1'}
+      const wrapper=btn.parentElement;
+      const oldScore=wrapper.querySelector('div:last-child');
+      if(oldScore)oldScore.outerHTML=`<div style="font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(${col},0.12);color:rgb(${col});border:1px solid rgba(${col},0.25)">${score}</div>`;
+    }
+    else{btn.innerHTML=`<span style="color:var(--red);font-size:14px;font-weight:700">!</span>`;alert(d.error)}
+  }catch(e){btn.innerHTML=`<span style="color:var(--red);font-size:14px;font-weight:700">!</span>`}
+  btn.disabled=false;
+}
+
+// Admin: Run ALL AI engines at once for a student
+async function adminRunAllAI(roll,btn){
+  const origText=btn.textContent;
+  btn.disabled=true;
+  btn.innerHTML=`<span style="display:inline-block;width:12px;height:12px;border:2px solid var(--t3);border-top-color:var(--purple);border-radius:50%;animation:aispin .6s linear infinite"></span> Running...`;
+  btn.style.cssText+='min-width:100px;';
+  try{
+    const r=await fetch(A+'/api/admin/ai-all/'+roll,{method:'POST',headers:{'Authorization':'Bearer '+tk}});
+    const d=await r.json();
+    if(r.ok){
+      const res=d.results;
+      let summary=[];
+      if(res.gemini)summary.push('G:'+res.gemini.score);
+      if(res.openai)summary.push('O:'+res.openai.score);
+      if(res.anthropic)summary.push('C:'+res.anthropic.score);
+      const errs=d.errors?Object.keys(d.errors):[];
+      btn.innerHTML=`<span style="color:var(--green)">✓</span> ${summary.join(' | ')}${errs.length?' <span style="color:var(--red)">('+errs.join(',')+' failed)</span>':''}`;
+      btn.style.cssText+='font-size:9px;';
+      // Refresh student row after 2 seconds
+      setTimeout(()=>{admSearch(admPage)},2000);
+    } else {
+      btn.innerHTML=`<span style="color:var(--red)">✗ Failed</span>`;
+      alert(d.error);
+    }
+  }catch(e){btn.innerHTML=`<span style="color:var(--red)">✗ Error</span>`}
+  btn.disabled=false;
+}
+
+// Admin: Bulk Run All AI for all submitted students on current page
+async function adminBulkRunAllAI(){
+  const rows=document.querySelectorAll('#adm-stu-table tr');
+  const rollNos=[];
+  rows.forEach(r=>{
+    const cells=r.querySelectorAll('td');
+    if(cells.length>4){
+      const status=cells[4]?.textContent?.trim();
+      if(status==='Submitted'){rollNos.push(cells[0].textContent.trim())}
+    }
+  });
+  if(!rollNos.length)return alert('No submitted videos on this page to analyze');
+  if(!confirm(`Run ALL 3 AI engines on ${rollNos.length} students? This may take a while.`))return;
+  
+  const btn=document.getElementById('btn-bulk-ai');
+  btn.disabled=true;btn.textContent=`Running 0/${rollNos.length}...`;
+
+  let done=0;
+  for(const roll of rollNos){
+    try{
+      await fetch(A+'/api/admin/ai-all/'+roll,{method:'POST',headers:{'Authorization':'Bearer '+tk}});
+    }catch(e){}
+    done++;
+    btn.textContent=`Running ${done}/${rollNos.length}...`;
+  }
+  btn.textContent='Bulk Run All AI';btn.disabled=false;
+  alert(`Done! Processed ${done} students.`);
+  admSearch(admPage);
+}
+
+// Admin: Seed test data
+async function seedTestData(){
+  if(!confirm('This will create mentor J.Harshavardhini and 6 test students (TEST001-TEST006). Continue?'))return;
+  try{
+    const r=await fetch(A+'/api/admin/seed-test',{method:'POST',headers:{'Authorization':'Bearer '+tk}});
+    const d=await r.json();
+    if(r.ok){alert(`Done! Created ${d.students_created} students, skipped ${d.students_skipped}. Mentor: ${d.mentor_created}`);loadAdmin()}
+    else alert(d.error);
+  }catch(e){alert('Failed: '+e.message)}
+}
+
+// Admin: Run ALL AI on ALL submitted students globally
+async function adminRunAllGlobal(){
+  const btn=document.getElementById('btn-run-all-global');
+  btn.disabled=true;btn.textContent='Fetching students...';
+  try{
+    // First fetch all submitted students from DB
+    const r=await fetch(A+'/api/admin/submitted-students',{headers:{'Authorization':'Bearer '+tk}});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error);
+    const students=d.students;
+    if(!students.length){btn.textContent='🚀 Run All AI on All Students';btn.disabled=false;return alert('No submitted videos found')}
+    
+    // Show which ones still need analysis
+    const needsAI=students.filter(s=>!s.ai_report_generated||!s.openai_generated||!s.anthropic_generated);
+    const allDone=students.filter(s=>s.ai_report_generated&&s.openai_generated&&s.anthropic_generated);
+
+    if(!confirm(`Found ${students.length} submitted videos.\n• ${allDone.length} already have all 3 AI reports\n• ${needsAI.length} need analysis\n\nRun all 3 AI engines (Gemini + OpenAI + Claude) on ${needsAI.length > 0 ? needsAI.length : students.length} students?\n\nThis will take a while — do NOT close the browser.`)){
+      btn.textContent='🚀 Run All AI on All Students';btn.disabled=false;return;
+    }
+
+    const toProcess=needsAI.length>0?needsAI:students;
+    let done=0,success=0,failed=0;
+    
+    // Show progress modal
+    let progressHtml=`<div id="ai-progress-modal" style="position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1004;display:flex;align-items:center;justify-content:center;padding:16px"><div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:30px;max-width:500px;width:100%;text-align:center">
+      <div style="font-size:18px;font-weight:700;color:var(--accent);margin-bottom:6px">Running All AI Engines</div>
+      <div style="font-size:12px;color:var(--t2);margin-bottom:20px">Gemini + OpenAI + Claude on ${toProcess.length} students</div>
+      <div style="font-size:48px;font-weight:700;color:var(--accent);margin-bottom:4px" id="ai-prog-count">0/${toProcess.length}</div>
+      <div style="height:6px;background:var(--s2);border-radius:3px;overflow:hidden;margin-bottom:12px"><div id="ai-prog-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:3px;width:0%;transition:width .3s"></div></div>
+      <div style="font-size:11px;color:var(--t2)" id="ai-prog-current">Starting...</div>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:8px">
+        <div style="font-size:11px"><span style="color:var(--green)" id="ai-prog-ok">0</span> success</div>
+        <div style="font-size:11px"><span style="color:var(--red)" id="ai-prog-fail">0</span> failed</div>
+      </div>
+    </div></div>`;
+    document.body.insertAdjacentHTML('beforeend',progressHtml);
+
+    for(const s of toProcess){
+      document.getElementById('ai-prog-current').textContent=`Processing ${s.roll_no} — ${s.name||''}...`;
+      try{
+        const r2=await fetch(A+'/api/admin/ai-all/'+s.roll_no,{method:'POST',headers:{'Authorization':'Bearer '+tk}});
+        const d2=await r2.json();
+        if(r2.ok)success++;else failed++;
+      }catch(e){failed++}
+      done++;
+      document.getElementById('ai-prog-count').textContent=`${done}/${toProcess.length}`;
+      document.getElementById('ai-prog-bar').style.width=((done/toProcess.length)*100)+'%';
+      document.getElementById('ai-prog-ok').textContent=success;
+      document.getElementById('ai-prog-fail').textContent=failed;
+    }
+
+    document.getElementById('ai-prog-current').textContent=`Complete! ${success} succeeded, ${failed} failed.`;
+    document.getElementById('ai-prog-count').style.color='var(--green)';
+    document.getElementById('ai-prog-count').textContent='Done!';
+    
+    // Add close button
+    document.getElementById('ai-progress-modal').querySelector('div > div').insertAdjacentHTML('beforeend',
+      `<button class="auth-btn" style="margin-top:16px;max-width:200px" onclick="document.getElementById('ai-progress-modal').remove();loadAdmin()">Close</button>`);
+
+  }catch(e){alert('Error: '+e.message)}
+  btn.textContent='🚀 Run All AI on All Students';btn.disabled=false;
+}
+
+// Admin: Compare all 4 analyses
+async function admCompare(roll){
+  try{
+    const r=await fetch(A+'/api/admin/all-reports/'+roll,{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+    if(!r.ok)return alert(d.error);
+    const renderReport=(name,color,data)=>{
+      if(!data||!data.generated)return `<div style="flex:1;min-width:200px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px"><div style="font-size:12px;font-weight:700;color:${color};margin-bottom:8px">${name}</div><div class="nv" style="font-size:11px">Not generated yet</div></div>`;
+      const rp=data.report||{};
+      return `<div style="flex:1;min-width:200px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px">
+        <div style="font-size:12px;font-weight:700;color:${color};margin-bottom:8px">${name}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:24px;font-weight:700;color:${color}">${data.score||rp.overall_score||'-'}</span><span class="sc-level ${lvlCls(data.level||rp.level)}" style="font-size:10px">${data.level||rp.level||''}</span></div>
+        ${rp.communication?`<div style="font-size:10px;color:var(--t2);margin-bottom:3px">Comm: <b>${rp.communication.score}</b> | Conf: <b>${rp.confidence?.score||'-'}</b> | Eye: <b>${rp.eye_contact?.score||'-'}</b> | Content: <b>${rp.content?.score||'-'}</b></div>`:''}
+        ${rp.strengths?`<div style="font-size:10px;color:var(--green);margin-top:6px"><b>Strengths:</b> ${rp.strengths.join(', ')}</div>`:''}
+        ${rp.improvements?`<div style="font-size:10px;color:var(--yellow);margin-top:3px"><b>Improve:</b> ${rp.improvements.join(', ')}</div>`:''}
+        ${rp.summary?`<div style="font-size:10px;color:var(--t2);margin-top:6px;font-style:italic">${rp.summary}</div>`:''}
+      </div>`;
+    };
+    const renderMentor=(data)=>{
+      if(!data||!data.analyzed)return `<div style="flex:1;min-width:200px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px"><div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px">Mentor</div><div class="nv" style="font-size:11px">Not evaluated yet</div></div>`;
+      return `<div style="flex:1;min-width:200px;background:var(--s1);border:1px solid var(--bd);border-radius:8px;padding:14px">
+        <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px">Mentor (${data.by||''})</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="font-size:24px;font-weight:700;color:var(--accent)">${data.score}</span><span class="sc-level ${lvlCls(data.level)}" style="font-size:10px">${data.level}</span></div>
+        ${data.positives?.length?`<div style="font-size:10px;color:var(--green);margin-bottom:4px"><b>Positives:</b> ${data.positives.join(', ')}</div>`:''}
+        ${data.improvements?.length?`<div style="font-size:10px;color:var(--yellow);margin-bottom:4px"><b>To Improve:</b> ${data.improvements.join(', ')}</div>`:''}
+        ${data.suggestions?`<div style="font-size:10px;color:var(--t2);margin-top:4px"><b>Suggestions:</b> ${data.suggestions}</div>`:''}
+      </div>`;
+    };
+    let html=`<div class="m-bg on" id="compare-modal" style="z-index:1003"><div class="m-box" style="max-width:1100px;max-height:90vh;overflow-y:auto;padding:24px" id="compare-content">
+      <button class="m-x" id="compare-close-btn" onclick="document.getElementById('compare-modal').remove()">&times;</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div class="m-title">${roll} — ${d.student?.name||''}</div>
+        <button id="compare-dl-btn" style="background:var(--accent);color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit" onclick="downloadCompare('${roll}')">Download PNG</button>
+      </div>
+      <div style="color:var(--t2);font-size:11px;margin-bottom:14px">${d.student?.technology} | ${d.student?.college} | ${d.student?.pool}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap" id="compare-cards">
+        ${renderReport('Gemini','#4285f4',d.gemini)}
+        ${renderReport('OpenAI','#10a37f',d.openai)}
+        ${renderReport('Claude','#cc785c',d.anthropic)}
+        ${renderMentor(d.mentor)}
+      </div>
+    </div></div>`;
+    document.body.insertAdjacentHTML('beforeend',html);
+  }catch(e){console.error(e);alert('Failed to load comparison')}
+}
+
+async function downloadCompare(roll){
+  const el=document.getElementById('compare-content');
+  if(!el)return;
+  try{
+    if(!window.html2canvas){
+      const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+      document.head.appendChild(s);
+      await new Promise(r=>s.onload=r);
+    }
+    // Hide buttons before capture
+    const dlBtn=document.getElementById('compare-dl-btn');
+    const closeBtn=document.getElementById('compare-close-btn');
+    if(dlBtn)dlBtn.style.display='none';
+    if(closeBtn)closeBtn.style.display='none';
+    const canvas=await html2canvas(el,{backgroundColor:'#0c0c10',scale:2,useCORS:true,allowTaint:true,logging:false});
+    // Restore buttons
+    if(dlBtn)dlBtn.style.display='';
+    if(closeBtn)closeBtn.style.display='';
+    const link=document.createElement('a');
+    link.download=`compare_${roll}_${new Date().toISOString().split('T')[0]}.png`;
+    link.href=canvas.toDataURL('image/png');
+    link.click();
+  }catch(e){console.error(e);alert('Download failed. Try taking a screenshot instead.')}
+}
+
+async function admViewStudent(roll){
+  try{
+    const r=await fetch(A+'/api/admin/report/'+roll,{headers:{'Authorization':'Bearer '+tk}});const d=await r.json();
+    if(d.video_url){
+      // For admin, override oPlay to show admin-style play
+      const url=d.video_url.startsWith('http')?d.video_url:A+'/api/analysis/download/'+roll;
+      document.getElementById('pr').textContent=roll;
+      document.getElementById('pr-name').textContent=d.student?.name||'';
+      document.getElementById('pv').src=url;
+      document.getElementById('pr-ai').innerHTML='';
+      document.getElementById('pr-acts').innerHTML=`<a class="va va-d" href="${A}/api/analysis/download/${roll}" download style="flex:0;padding:8px 18px">Download</a><button class="va va-r" onclick="cPlay();admCompare('${roll}')" style="flex:0;padding:8px 18px">Compare AI</button>`;
+      document.getElementById('pm').classList.add('on');
+    }
+  }catch(e){console.error(e)}
+}
+let admDayData=[];
+async function admDayDetail(date){
+  const day=admDayData.find(x=>x.date===date);
+  if(!day)return;
+  let html=`<div style="position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1002;display:flex;align-items:center;justify-content:center;padding:16px" onclick="this.remove()"><div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:24px;max-width:500px;width:100%" onclick="event.stopPropagation()">`;
+  html+=`<div style="display:flex;justify-content:space-between;margin-bottom:16px"><h3 style="font-size:16px;font-weight:600">${date} — ${day.count} submissions</h3><button class="m-x" style="position:static" onclick="this.closest('[style*=fixed]').remove()">&times;</button></div>`;
+  html+=`<div class="sec-t" style="margin-bottom:6px;font-size:12px">By Technology</div>`;
+  Object.entries(day.byTech||{}).sort((a,b)=>b[1]-a[1]).forEach(([t,c])=>{html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12px"><span style="color:var(--accent)">${t}</span><span style="font-weight:600">${c}</span></div>`});
+  html+=`<div class="sec-t" style="margin:12px 0 6px;font-size:12px">By Mentor</div>`;
+  Object.entries(day.byMentor||{}).sort((a,b)=>b[1]-a[1]).forEach(([m,c])=>{html+=`<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:12px"><span>${m}</span><span style="font-weight:600">${c}</span></div>`});
+  html+=`</div></div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+// Admin: Overview card click — tech-wise breakdown
+function admCardDetail(title,field){
+  const data=window._admTechData;if(!data)return;
+  let html=`<div style="position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1002;display:flex;align-items:center;justify-content:center;padding:16px" onclick="this.remove()"><div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:24px;max-width:500px;width:100%" onclick="event.stopPropagation()">`;
+  html+=`<div style="display:flex;justify-content:space-between;margin-bottom:16px"><h3 style="font-size:16px;font-weight:600">${title} — By Technology</h3><button class="m-x" style="position:static" onclick="this.closest('[style*=fixed]').remove()">&times;</button></div>`;
+  data.forEach(t=>{
+    const val=field==='completion'?t.completion+'%':t[field];
+    const barW=field==='completion'?parseFloat(t.completion):(t.total?((t[field]/t.total)*100):0);
+    html+=`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid var(--bd)">
+      <span style="width:120px;font-weight:600;color:var(--accent)">${t.technology}</span>
+      <div style="flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--accent);width:${Math.min(barW,100)}%;border-radius:3px"></div></div>
+      <span style="font-weight:700;min-width:40px;text-align:right">${val}</span>
+    </div>`;
+  });
+  html+=`</div></div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+
+// Admin: Level card click — tech-wise level distribution
+function admLevelDetail(level){
+  const data=window._admTechData;if(!data)return;
+  const col=level==='Expert'?'var(--purple)':level==='Advanced'?'var(--green)':level==='Intermediate'?'var(--yellow)':'var(--red)';
+  const total=data.reduce((a,t)=>a+(t.levels?.[level]||0),0);
+  let html=`<div style="position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1002;display:flex;align-items:center;justify-content:center;padding:16px" onclick="this.remove()"><div style="background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:24px;max-width:500px;width:100%" onclick="event.stopPropagation()">`;
+  html+=`<div style="display:flex;justify-content:space-between;margin-bottom:16px"><h3 style="font-size:16px;font-weight:600;color:${col}">${level} (${total}) — By Technology</h3><button class="m-x" style="position:static" onclick="this.closest('[style*=fixed]').remove()">&times;</button></div>`;
+  data.forEach(t=>{
+    const cnt=t.levels?.[level]||0;
+    const barW=total?(cnt/total)*100:0;
+    html+=`<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid var(--bd)">
+      <span style="width:120px;font-weight:600;color:var(--accent)">${t.technology}</span>
+      <div style="flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden"><div style="height:100%;background:${col};width:${barW}%;border-radius:3px"></div></div>
+      <span style="font-weight:700;color:${col};min-width:30px;text-align:right">${cnt}</span>
+    </div>`;
+  });
+  html+=`</div></div>`;
+  document.body.insertAdjacentHTML('beforeend',html);
+}
+
+async function exportCSV(){
+  try{const r=await fetch(A+'/api/admin/export-csv',{headers:{'Authorization':'Bearer '+tk}});
+  const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download='selfintro_export_'+new Date().toISOString().split('T')[0]+'.csv';a.click();URL.revokeObjectURL(url)}
+  catch(e){alert('Export failed')}
+}
+
+init();
+</script>
+</body>
+</html>
